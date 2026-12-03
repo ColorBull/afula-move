@@ -598,6 +598,9 @@
   var origAttr = new WeakMap();
 
   function doText(n) {
+    // בגרסה של קובץ אחד הקוד עצמו יושב ב-<script> בתוך הדף: תרגום שלו שובר את האפליקציה
+    var pn = n.parentNode && n.parentNode.nodeName;
+    if (pn === 'SCRIPT' || pn === 'STYLE') return;
     // אם האפליקציה כתבה לצומת ערך חדש מאז שתרגמנו – זה המקור החדש
     if (n.__out !== n.nodeValue) { n.__he = n.nodeValue; }
     if (n.__he == null) return;
