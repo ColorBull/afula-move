@@ -1,0 +1,1 @@
+2026-12-03T17:27:42.356Z | i18n, language picker, settings, russian, english, afula-move | Goal: language picker (Hebrew/English/Russian) in afula-move Settings. Intent: let non-Hebrew users use moving-planner U | 2026-12-03/handoff-2026-12-03T17-27-42-356Z.md
