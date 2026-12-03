@@ -38,6 +38,7 @@ def extract_body(html):
 def main():
     markup = extract_body(read("index.html"))
     css = read("styles.css")
+    i18n_js = read("i18n.js")
     data_js = read("data.js")
     app_js = read("app.js")
 
@@ -54,6 +55,7 @@ def main():
         "document.documentElement.lang = 'he';\n"
         "document.documentElement.dir = 'rtl';\n"
         "</script>",
+        "<script>\n" + i18n_js + "\n</script>",
         "<script>\n" + data_js + "\n</script>",
         "<script>\n" + app_js + "\n</script>",
     ]

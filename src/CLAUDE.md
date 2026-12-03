@@ -18,7 +18,9 @@ Live at **https://colorbull.github.io/afula-move/** · repo `ColorBull/afula-mov
 - **Claude deploys.** The user does not want to run commands or copy files; do the whole
   build-and-publish loop directly.
 - **All user-visible text is Hebrew.** Code comments are Hebrew too — match the surrounding
-  style rather than switching to English.
+  style rather than switching to English. English and Russian are a display layer on top
+  (`i18n.js`, see the Files table): a new Hebrew UI string needs a row in its dictionary `T`,
+  or it stays Hebrew in the other languages. Numbers inside a string match `{0}`, `{1}`…
 
 ---
 
@@ -30,6 +32,7 @@ Live at **https://colorbull.github.io/afula-move/** · repo `ColorBull/afula-mov
 | `app.js` | Everything *except* the money/grouping math. ~2100 lines, one IIFE. |
 | `calc.js` | Pure functions — `AfulaCalc`. All budget/shopping math, the unknown-value grouping, and the services-alert text. No DOM, no globals. Loaded **before** `app.js`; `app.js` keeps thin wrappers (`var C = AfulaCalc;`). |
 | `data.js` | `TABS`, `PHASES`, `ROOMS`, `BOX_STATUS`, `SERVICE_STATUS`, `SHOP_AREAS`, `SHOP_PRIO`, `DOC_TYPES`, and all `SEED_*` lists. Plain globals. |
+| `i18n.js` | Loaded **first**. Language picker in Settings (he/en/ru, per device in `afula_move_lang`). A MutationObserver translates text nodes and `placeholder`/`title`/`aria-label` after every render by exact lookup in `T`; `app.js` stays Hebrew. Sets `dir`/`lang`, wraps `alert`/`confirm`/`prompt`. User data and seed items are not translated (only default room/category names are). |
 | `styles.css` | Light/dark, RTL, mobile-first. `.shopmeta` is a **grid**, not flex — see *Field rows* below. |
 | `build_single.py` | → `index-single.html`, the deployable artifact. Firebase **on**. |
 | `build_artifact.py` | → `afula-move-app.html`, for a claude.ai Artifact. Firebase **off** (`ARTIFACT_MODE`), no external refs at all. |

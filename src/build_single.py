@@ -73,6 +73,9 @@ def main():
 window.BUILD_STAMP = "{STAMP}";
 </script>
 <script>
+{read("i18n.js")}
+</script>
+<script>
 {read("data.js")}
 </script>
 <script>
