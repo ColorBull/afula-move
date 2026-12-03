@@ -199,10 +199,14 @@
     return FB_CONFIG;
   }
 
+  // אייקון בלבד, כדי לא להסתיר את שם האפליקציה: ירוק = מסונכרן, צהוב = כל מצב אחר.
+  // הטקסט נשאר ב-title/aria-label (ומתורגם משם).
   function setSyncBadge(txt, cls) {
     var b = $('#syncBadge');
-    b.textContent = '● ' + txt;
-    b.className = 'chip' + (cls ? ' ' + cls : '');
+    b.textContent = '⟳';
+    b.title = txt;
+    b.setAttribute('aria-label', txt);
+    b.className = 'chip sync ' + (cls === 'on' ? 'on' : 'warn');
   }
 
   // חותמת הבנייה מוזרקת בזמן הבנייה כ-window.BUILD_STAMP, ומוצגת בתחתית

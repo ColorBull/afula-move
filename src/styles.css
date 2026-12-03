@@ -104,7 +104,8 @@ button.brand:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap
 }
 .chip.on{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
-.chip.err{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+.chip.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.chip.sync{font-size:20px;font-weight:700;line-height:1;padding:6px 10px}
 
 /* ---- Search bar ---- */
 .searchbar{
