@@ -440,15 +440,94 @@
     ['ניקיון וכביסה', 'Cleaning & laundry', 'Уборка и стирка'],
     ['תאורה וחשמל', 'Lighting & electrics', 'Освещение и электрика'],
     ['הוצאות חד-פעמיות', 'One-time expenses', 'Разовые расходы'],
-    ['הוצאות שוטפות', 'Running expenses', 'Текущие расходы']
+    ['הוצאות שוטפות', 'Running expenses', 'Текущие расходы'],
+
+    // --- הודעות מורכבות: {0} = מספר/סכום, {t0} = טקסט חופשי ---
+    ['לרשימה', 'To the list', 'К списку'],
+    ['למשימות', 'To tasks', 'К задачам'],
+    ['לשירותים', 'To services', 'К услугам'],
+    ['שירות אחד עדיין לא הועבר', 'One service not transferred yet', 'Одна услуга ещё не переоформлена'],
+    ['{0} שירותים עדיין לא הועברו', '{0} services not transferred yet', '{0} услуг ещё не переоформлено'],
+    ['{0} פריטים שחייבים כבר ליום הראשון עדיין לא נקנו', '{0} first-day items not bought yet', 'Не куплено {0} вещей, нужных в первый день'],
+    ['{0} משימות עברו את תאריך היעד', '{0} tasks are past due', 'Просрочено задач: {0}'],
+    ['לפריט אחד שסומן כנקנה לא נרשם מחיר, ולכן "שולם בפועל" חלקי.', 'One item marked as bought has no price, so "Actually paid" is partial.', 'У одной купленной вещи не указана цена, поэтому «Фактически оплачено» неполное.'],
+    ['ל־{0} פריטים שסומנו כנקנו לא נרשם מחיר, ולכן "שולם בפועל" חלקי.', '{0} items marked as bought have no price, so "Actually paid" is partial.', 'У {0} купленных вещей не указана цена, поэтому «Фактически оплачено» неполное.'],
+    ['פריט אחד משויך לאזור שאינו ברשימת הקטגוריות ומוצג תחת "ללא אזור".', 'One item belongs to an area not in the category list and is shown under "No area".', 'Одна вещь относится к зоне, которой нет в списке категорий, и показана в «Без зоны».'],
+    ['{0} פריטים משויכים לאזור שאינו ברשימת הקטגוריות ומוצגים תחת "ללא אזור".', '{0} items belong to an area not in the category list and are shown under "No area".', '{0} вещей относятся к зоне, которой нет в списке категорий, и показаны в «Без зоны».'],
+    ['חריגה של {0} מתקציב המעבר', '{0} over the moving budget', 'Перерасход бюджета переезда: {0}'],
+    ['נוצלו {0} מתוך {1} ({2}), נותרו {3}', '{0} of {1} used ({2}), {3} left', 'Использовано {0} из {1} ({2}), осталось {3}'],
+    ['חריגה של {0} לחודש מהתכנון', '{0} per month over plan', 'Перерасход {0} в месяц сверх плана'],
+    ['{0} בפועל מתוך {1} מתוכנן לחודש', '{0} actual of {1} planned per month', '{0} факт из {1} по плану в месяц'],
+    ['{0} מתוך {1} מתוכנן', '{0} of {1} planned', '{0} из {1} по плану'],
+    ['{0} מתוך {1} מתוכנן לחודש', '{0} of {1} planned per month', '{0} из {1} по плану в месяц'],
+    ['{0} מתוך {1} פריטים', '{0} of {1} items', '{0} из {1} вещей'],
+    ['{0} מתוך {1} {t0}', '{0} of {1} {t0}', '{0} из {1}: {t0}'],
+    ['אין תוצאות מתוך {0} {t0}', 'No results out of {0} {t0}', 'Нет результатов из {0}: {t0}'],
+    ['{0} תוצאות עבור “{t0}”', '{0} results for “{t0}”', 'Результатов по «{t0}»: {0}'],
+    ['ועוד {0}…', 'and {0} more…', 'и ещё {0}…'],
+    ['מעבר ל{t0}', 'Go to {t0}', 'Перейти: {t0}'],
+    ['מ־{t0}', 'From: {t0}', 'Откуда: {t0}'],
+    ['{t0} (לא מוכר)', '{t0} (unknown)', '{t0} (неизвестно)'],
+    ['בוצע', 'Done', 'Выполнено'],
+    ['נקנה', 'Bought', 'Куплено'],
+    ['עודכן {t0}', 'Updated {t0}', 'Обновлено {t0}'],
+    ['נבנה {t0}', 'Built {t0}', 'Сборка {t0}'],
+    ['{0} נרכשו', '{0} bought', 'Куплено: {0}'],
+    ['{0} נשארו', '{0} left', 'Осталось: {0}'],
+    ['מה להציג', 'What to show', 'Что показывать'],
+    ['מתנה אחת', 'One gift', 'Один подарок'],
+    ['הפריטים האלה שייכים לאזור שאינו ברשימת הקטגוריות.', 'These items belong to an area that is not in the category list.', 'Эти вещи относятся к зоне, которой нет в списке категорий.'],
+    ['הם נספרים בכל הסיכומים, ואפשר להעביר אותם לקטגוריה קיימת מהתפריט שבשורה.', 'They are counted in all totals, and you can move them to an existing category from the menu on the row.', 'Они учитываются во всех итогах, и их можно перенести в существующую категорию через меню в строке.'],
+    ['השורות האלה משויכות לקטגוריה שכבר לא קיימת.', 'These lines belong to a category that no longer exists.', 'Эти статьи относятся к категории, которой больше нет.'],
+    ['הן נספרות בתקציב החד-פעמי, ואפשר לשייך אותן מחדש מהתפריט שבשורה.', 'They are counted in the one-time budget, and you can reassign them from the menu on the row.', 'Они учитываются в разовом бюджете, и их можно переназначить через меню в строке.'],
+    ['מה שתמלאו כאן ייעלם ברענון הדף.', 'Anything you enter here will be lost when the page reloads.', 'Всё, что вы введёте, пропадёт при перезагрузке страницы.'],
+    ['זה קורה בדרך כלל בגלישה פרטית או כשחסימת עוגיות מופעלת – כדאי לפתוח את הדף בחלון רגיל.', 'This usually happens in private browsing or when cookies are blocked – open the page in a normal window.', 'Обычно так бывает в приватном режиме или при блокировке cookie — откройте страницу в обычном окне.'],
+    ['בגרסה המתארחת הזו הנתונים נשמרים בדפדפן של המכשיר שאתם נמצאים בו, ולא עוברים בין מכשירים.', 'In this hosted version, data is saved in the browser of the device you are on and does not move between devices.', 'В этой версии данные хранятся в браузере текущего устройства и не переносятся между устройствами.'],
+    ['כדי לעבוד על אותו לוח מהטלפון ומהמחשב יחד, יש להעלות את תיקיית האפליקציה לאירוח עם Firebase – ההוראות המלאות בקובץ ה־README.', 'To use the same plan from phone and computer, host the app folder with Firebase – full instructions are in the README.', 'Чтобы работать с одним планом с телефона и компьютера, разместите папку приложения с Firebase — инструкции в README.'],
+    ['בינתיים אפשר להעביר נתונים בין מכשירים דרך', 'Meanwhile you can move data between devices with', 'Пока что данные можно переносить между устройствами через'],
+    ['ייצוא', 'export', 'экспорт'],
+    ['ו', ' and ', ' и '],
+    ['ייבוא', 'import', 'импорт'],
+    ['של קובץ גיבוי, למטה.', 'of a backup file, below.', 'файла резервной копии, ниже.'],
+    ['שגיאה {0}', 'Error {0}', 'Ошибка {0}'],
+    ['שגיאה: {t0}', 'Error: {t0}', 'Ошибка: {t0}'],
+    ['{0} משימות נוספו, {1} עודכנו מהלוח', '{0} tasks added, {1} updated from the calendar', 'Добавлено задач: {0}, обновлено из календаря: {1}'],
+    ['המשיכה הושלמה: {t0}', 'Import done: {t0}', 'Загрузка завершена: {t0}'],
+    ['{0} נוספו, {1} עודכנו, {2} נמחקו', '{0} added, {1} updated, {2} deleted', 'Добавлено {0}, обновлено {1}, удалено {2}'],
+    ['הסנכרון הושלם: {t0}', 'Sync done: {t0}', 'Синхронизация завершена: {t0}'],
+    ["ארגז מס' {0} נוסף", 'Box #{0} added', 'Коробка №{0} добавлена'],
+    ['בקטגוריה "{t0}" יש {0} סעיפים. למחוק את הקטגוריה ולהעביר אותם ל"{t1}"?', 'Category "{t0}" has {0} lines. Delete the category and move them to "{t1}"?', 'В категории «{t0}» {0} статей. Удалить категорию и перенести их в «{t1}»?'],
+    ['בקטגוריה "{t0}" יש {0} פריטים. למחוק את הקטגוריה ולהעביר אותם ל"{t1}"?', 'Category "{t0}" has {0} items. Delete the category and move them to "{t1}"?', 'В категории «{t0}» {0} вещей. Удалить категорию и перенести их в «{t1}»?'],
+    ['נוספה חנות "{t0}"', 'Store "{t0}" added', 'Магазин «{t0}» добавлен'],
+    ['המשימה הועברה ל"{t0}"', 'Task moved to "{t0}"', 'Задача перенесена в «{t0}»'],
+    ['הפריט הועבר ל"{t0}"', 'Item moved to "{t0}"', 'Вещь перенесена в «{t0}»'],
+    ['הדביקו כאן קישור (גוגל דרייב, גוגל תמונות, אתר החנות…)\nלמחיקת הקישור: מוחקים את השורה ומאשרים.', 'Paste a link here (Google Drive, Google Photos, the store website…). To remove the link: clear the line and confirm.', 'Вставьте ссылку (Google Диск, Google Фото, сайт магазина…). Чтобы удалить ссылку: очистите строку и подтвердите.'],
+    ['שביר – בזהירות', 'Fragile – handle with care', 'Хрупкое — осторожно'],
+    ['מחובר כ־{t0}', 'Signed in as {t0}', 'Вход выполнен: {t0}']
   ];
 
-  var HE = /[֐-׿]/;
+  var HE = /[\u0590-\u05FF]/;
   var NUM = /\d+(?:[.,]\d+)*/g;
-  var MARKS = /[‎‏]/g;
+  var MARKS = /[\u200e\u200f]/g;
   var IDX = { en: 1, ru: 2 };
   var dict = {};
-  T.forEach(function (r) { dict[norm(r[0])] = r; });
+  // שורות עם {0} (מספר, אפשר עם ₪ או %) או {t0} (טקסט חופשי) נבדקות גם כתבנית.
+  // הטקסט שנלכד מתורגם בעצמו אם יש לו תרגום (למשל שם קטגוריה), אחרת נשאר.
+  var PATS = [];
+  T.forEach(function (r) {
+    var k = norm(r[0]);
+    dict[k] = r;
+    if (!/\{t?\d\}/.test(k)) return;
+    var names = [];
+    var re = k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(t?\d)\}/g, function (_, n) {
+      names.push(n);
+      return n[0] === 't' ? '(.+?)' : '(-?[\\d.,]+(?: ?₪)?%?)';
+    });
+    PATS.push({ re: new RegExp('^' + re + '$'), names: names, row: r,
+      lit: k.replace(/\{t?\d\}/g, '').length });
+  });
+  // התבנית הספציפית יותר (יותר טקסט קבוע) קודמת
+  PATS.sort(function (a, b) { return b.lit - a.lit; });
 
   function norm(s) { return s.replace(MARKS, '').replace(/\s+/g, ' ').trim(); }
 
@@ -459,14 +538,54 @@
   // מחזיר את התרגום, או null אם אין
   function tr(s) {
     if (lang === 'he' || !s || !HE.test(s)) return null;
-    var key = norm(s);
+    return trKey(norm(s));
+  }
+
+  function fill(tmpl, names, vals) {
+    return tmpl.replace(/\{(t?\d)\}/g, function (_, n) {
+      var v = vals[names.indexOf(n)];
+      return v == null ? '' : (trKey(v) || v);
+    });
+  }
+
+  // כל שלב עובד על מחרוזת קצרה יותר מהקודם, ולכן הרקורסיה נעצרת
+  function trKey(key) {
+    if (!key || !HE.test(key)) return null;
+    var i = IDX[lang];
     var r = dict[key];
-    if (r) return r[IDX[lang]];
+    if (r) return r[i];
+
+    // 1. מספרים בתוך משפט קבוע
     var nums = [];
     var tmpl = key.replace(NUM, function (n) { nums.push(n); return '{' + (nums.length - 1) + '}'; });
     r = nums.length && dict[tmpl];
-    if (!r) return null;
-    return r[IDX[lang]].replace(/\{(\d)\}/g, function (_, i) { return nums[i]; });
+    if (r) return r[i].replace(/\{(\d)\}/g, function (_, k) { return nums[k]; });
+
+    // 2. תבניות עם שמות/סכומים
+    for (var p = 0; p < PATS.length; p++) {
+      var m = PATS[p].re.exec(key);
+      if (m) return fill(PATS[p].row[i], PATS[p].names, m.slice(1));
+    }
+
+    // 3. אימוג'י או חץ בהתחלה/בסוף ("⚠️ …", "לשירותים ←")
+    m = /^([^\u0590-\u05FF\w"“«(]+)?([\s\S]*?)([\s←→…]+)?$/.exec(key);
+    if (m && (m[1] || m[3]) && m[2]) {
+      var core = trKey(m[2]);
+      if (core) return (m[1] || '') + core + (m[3] || '').replace(/←/g, '→');
+    }
+
+    // 4. כמה משפטים מחוברים ("A. B", "A · B"): מתרגמים כל חלק שאפשר
+    var parts = key.split(/( · |(?<=[.!?])\s+)/);
+    if (parts.length > 1) {
+      var any = false;
+      var out = parts.map(function (x) {
+        var t = trKey(x);
+        if (t) any = true;
+        return t || x;
+      });
+      if (any) return out.join('');
+    }
+    return null;
   }
 
   // טקסט עם הרווחים שסביבו, כדי לא להדביק מילים שכנות
@@ -506,7 +625,7 @@
     if (root.nodeType === 3) { doText(root); return; }
     if (root.nodeType !== 1 || root.tagName === 'SCRIPT' || root.tagName === 'STYLE') return;
     doEl(root);
-    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    var w = (root.ownerDocument || document).createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
     var n;
     while ((n = w.nextNode())) {
       if (n.nodeType === 3) doText(n);
@@ -558,6 +677,15 @@
       walk(document.body);
     },
     tr: tr,
+    // לחלון נפרד (הדפסת תוויות) שאינו תחת ה-observer
+    apply: function (doc) {
+      if (lang === 'he') return;
+      doc.documentElement.lang = lang;
+      doc.documentElement.dir = LANGS[lang].dir;
+      var t = doc.querySelector('title');
+      if (t) walk(t);
+      walk(doc.body);
+    },
     _table: T
   };
 })();

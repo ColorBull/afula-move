@@ -984,7 +984,7 @@
       // מחרוזת מטא אחת וקצרה, כדי שהכול יישאר בשורה אחת גם בנייד:
       // לפני הסנכרון הראשון – כמה משימות ייכנסו; אחריו – מתי היה.
       var calMeta = last && !gcalBusy
-        ? 'עודכן ' + new Intl.DateTimeFormat('he-IL', {
+        ? 'עודכן ' + new Intl.DateTimeFormat(window.AfulaI18n ? AfulaI18n.locale : 'he-IL', {
             day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
           }).format(new Date(last))
         : syncable + ' עם תאריך';
@@ -2547,6 +2547,7 @@
     var w = window.open('', '_blank');
     if (!w) { toast('החלון נחסם – יש לאשר חלונות קופצים'); return; }
     w.document.write(html); w.document.close();
+    if (window.AfulaI18n) AfulaI18n.apply(w.document);
     setTimeout(function () { w.print(); }, 400);
   }
 

@@ -143,6 +143,9 @@ button.brand:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   transition:transform .22s ease
 }
 .drawer.open{transform:translateX(0)}
+/* אנגלית/רוסית: התפריט נפתח משמאל, כמו כפתור ☰ שעובר לשמאל */
+[dir="ltr"] .drawer{right:auto;left:0;transform:translateX(-100%);box-shadow:12px 0 32px rgba(15,23,42,.18)}
+[dir="ltr"] .drawer.open{transform:translateX(0)}
 @media (prefers-reduced-motion: reduce){.drawer{transition:none}}
 .drawer-head{
   display:flex;align-items:center;gap:8px;
@@ -540,7 +543,7 @@ select.mini.urgent{background:var(--warn-soft);color:var(--warn);border-color:tr
 /* ---- Table (budget) ---- */
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:520px}
-th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}
+th,td{padding:7px 6px;text-align:start;border-bottom:1px solid var(--line);font-size:13px}
 th{color:var(--muted);font-weight:500;font-size:12px}
 td input{padding:6px 8px}
 tfoot td{font-weight:700;border-bottom:0}
