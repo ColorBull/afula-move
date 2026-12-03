@@ -121,7 +121,8 @@ button.brand:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
   padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap
 }
 .chip.on{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
-.chip.err{background:var(--danger-soft);border-color:transparent;color:var(--danger)}
+.chip.warn{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+.chip.sync{font-size:20px;font-weight:700;line-height:1;padding:6px 10px}
 
 /* ---- Search bar ---- */
 .searchbar{
@@ -684,7 +685,7 @@ body.dragging-active .rank{cursor:grabbing}
     <strong>ניהול מעבר דירה</strong>
   </button>
   <span class="spacer"></span>
-  <button class="chip" id="syncBadge" type="button" title="מצב סנכרון">● מקומי</button>
+  <button class="chip sync warn" id="syncBadge" type="button" title="מקומי" aria-label="מקומי">⟳</button>
   <button class="icon-btn" id="btnSettings" type="button" title="הגדרות" aria-label="הגדרות">⚙️</button>
 </header>
 
@@ -704,7 +705,7 @@ body.dragging-active .rank{cursor:grabbing}
 <div class="toast hidden" id="toast"></div>
 
 <script>
-window.BUILD_STAMP = "2026-12-03 | 17:49";
+window.BUILD_STAMP = "2026-12-03 | 17:55";
 </script>
 <script>
 /* ===== שפות ממשק: עברית (מקור), English, Русский =====
@@ -2149,10 +2150,14 @@ var AfulaCalc = (function () {
     return FB_CONFIG;
   }
 
+  // אייקון בלבד, כדי לא להסתיר את שם האפליקציה: ירוק = מסונכרן, צהוב = כל מצב אחר.
+  // הטקסט נשאר ב-title/aria-label (ומתורגם משם).
   function setSyncBadge(txt, cls) {
     var b = $('#syncBadge');
-    b.textContent = '● ' + txt;
-    b.className = 'chip' + (cls ? ' ' + cls : '');
+    b.textContent = '⟳';
+    b.title = txt;
+    b.setAttribute('aria-label', txt);
+    b.className = 'chip sync ' + (cls === 'on' ? 'on' : 'warn');
   }
 
   // חותמת הבנייה מוזרקת בזמן הבנייה כ-window.BUILD_STAMP, ומוצגת בתחתית
