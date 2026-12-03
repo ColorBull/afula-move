@@ -24,7 +24,7 @@
     if (!iso) return '';
     var d = new Date(iso + 'T00:00:00');
     if (isNaN(d)) return '';
-    return new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    return new Intl.DateTimeFormat(window.AfulaI18n ? AfulaI18n.locale : 'he-IL', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
   };
   // תצוגה מספרית קבועה dd/mm/yyyy. נגזרת ישירות ממחרוזת ה-ISO ולא דרך
   // Intl או Date, כדי שלא תושפע לא משפת המערכת ולא מאזור הזמן.
@@ -2557,6 +2557,14 @@
       ' aria-pressed="' + (themeMode() === val ? 'true' : 'false') + '">' + label + '</button>';
   }
 
+  // שם השפה נכתב בשפה עצמה, ולכן לא מתורגם (אינו במילון של i18n.js)
+  function langOpt(val, label) {
+    var on = window.AfulaI18n && AfulaI18n.lang === val;
+    return '<button class="btn sm theme-opt' + (on ? ' active' : '') +
+      '" type="button" data-s="lang" data-val="' + val + '" lang="' + val + '"' +
+      ' aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
+  }
+
   function openSettings() {
     var s = state.settings;
     var ov = $('#overlay');
@@ -2587,7 +2595,13 @@
           '<div class="row"><button class="btn primary" data-s="signin">התחברות עם Google</button></div>'
       ) + '</div>') +
 
-      '<div class="sect"><h3>מראה</h3>' +
+      '<div class="sect"><h3>🌐 שפה</h3>' +
+      '<div class="row themepick">' +
+      langOpt('he', 'עברית') + langOpt('en', 'English') + langOpt('ru', 'Русский') +
+      '</div>' +
+      '<div class="small muted" style="margin-top:6px">השפה נשמרת במכשיר הזה. רק הממשק מתורגם – מה שהקלדתם נשאר כמו שהוא.</div></div>' +
+
+      '<div class="sect"><h3>🎨 מראה</h3>' +
       '<div class="row themepick">' +
       themeOpt('auto', '🖥️ לפי המערכת') +
       themeOpt('light', '☀️ בהיר') +
@@ -2632,6 +2646,11 @@
           x.classList.toggle('active', on);
           x.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+      }
+      else if (a === 'lang') {
+        // התרגום חל על מה שמוצג; render() בונה מחדש תאריכים שתלויים בשפה
+        AfulaI18n.set(b.dataset.val);
+        render(); openSettings();
       }
       else if (a === 'signin') { ov.classList.add('hidden'); signIn(); }
       else if (a === 'signout') { ov.classList.add('hidden'); signOutNow(); }
