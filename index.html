@@ -705,7 +705,7 @@ body.dragging-active .rank{cursor:grabbing}
 <div class="toast hidden" id="toast"></div>
 
 <script>
-window.BUILD_STAMP = "2026-12-03 | 17:55";
+window.BUILD_STAMP = "2026-12-04 | 10:07";
 </script>
 <script>
 /* ===== שפות ממשק: עברית (מקור), English, Русский =====
@@ -763,6 +763,7 @@ window.BUILD_STAMP = "2026-12-03 | 17:55";
     ['מסונכרן', 'Synced', 'Синхронизировано'],
     ['⏳ מסנכרן…', '⏳ Syncing…', '⏳ Синхронизация…'],
     ['עודכן ממכשיר אחר', 'Updated from another device', 'Обновлено с другого устройства'],
+    ['{0} פריטים חדשים נוספו לקניות', '{0} new items added to shopping', 'Добавлено новых покупок: {0}'],
     ['שגיאת סנכרון', 'Sync error', 'Ошибка синхронизации'],
     ['שמירה נכשלה', 'Save failed', 'Не удалось сохранить'],
     ['הסנכרון אינו זמין כרגע', 'Sync is unavailable right now', 'Синхронизация сейчас недоступна'],
@@ -1593,6 +1594,23 @@ var SEED_BUDGET = [
   ['recurring','ביטוח תכולה']
 ];
 
+/* ---------- פריטים שנוספו מבחוץ (למשל ע"י Claude) ----------
+   נכנסים לרשימת הקניות פעם אחת לפי id; פריט שנמחק לא חוזר (presetsAdded). */
+var PRESET_SHOP = [
+  { id:'pl-suitcase', area:'נסיעה לפולין', prio:'soon', est:229.9,
+    name:'מזוודה GIPRO Miami 24" כחולה',
+    store:'הום סנטר עפולה, קהילת ציון 19',
+    link:'https://www.homecenter.co.il/products/1745326007900' },
+  { id:'pl-leggings', area:'נסיעה לפולין', prio:'soon', est:224,
+    name:'טייץ תרמי Columbia Midweight Stretch Baselayer, מידה S',
+    store:'OUTSIDERS עופר סנטר נוף הגליל',
+    link:'https://columbia.co.il/products/midweight-stretch-baselayer-1' },
+  { id:'pl-crew', area:'נסיעה לפולין', prio:'soon', est:304,
+    name:'חולצה תרמית Columbia Omni-Heat Infinity Knit Crew, מידה S',
+    store:'OUTSIDERS עופר סנטר נוף הגליל',
+    link:'https://columbia.co.il/products/m-omni-heat-infinity-knit-l-s-crew' }
+];
+
 /* ---------- קניות לדירה (בית ראשון – מתחילים כמעט מאפס) ---------- */
 var SEED_SHOPPING = [
   // חדר שינה
@@ -2116,6 +2134,25 @@ var AfulaCalc = (function () {
     } catch (e) { return defaultState(); }
   }
 
+  // מוסיף את פריטי PRESET_SHOP שעוד לא נוספו. רץ רק על עותק "אמיתי"
+  // (אחרי שהוכרע מול הענן או כשאין ענן), כדי שעותק ריק לא ידרוס את הענן.
+  function applyPresets() {
+    if (typeof PRESET_SHOP === 'undefined' || !state.updatedAt) return 0;
+    if (!Array.isArray(state.presetsAdded)) state.presetsAdded = [];
+    var added = 0;
+    PRESET_SHOP.forEach(function (p) {
+      if (state.presetsAdded.indexOf(p.id) !== -1) return;
+      if (!Array.isArray(state.shopAreas)) state.shopAreas = SHOP_AREAS.slice();
+      if (state.shopAreas.indexOf(p.area) < 0) state.shopAreas.unshift(p.area);
+      state.shopping.push({ id: p.id, area: p.area, name: p.name, prio: p.prio, est: p.est,
+        cost: 0, store: p.store, link: p.link, bought: false, gift: false });
+      state.presetsAdded.push(p.id);
+      added++;
+    });
+    if (added) { save(); render(); toast('{0} פריטים חדשים נוספו לקניות'.replace('{0}', added)); }
+    return added;
+  }
+
   var saveTimer = null;
   function save(push) {
     state.updatedAt = Date.now();
@@ -2192,6 +2229,7 @@ var AfulaCalc = (function () {
         if (!user) {
           detachDoc();
           setSyncBadge('לא מחובר');
+          applyPresets();
           return;
         }
         // כל חשבון Google מקבל מסמך משלו, לפי המזהה הייחודי שלו
@@ -2254,11 +2292,12 @@ var AfulaCalc = (function () {
       try { remote = JSON.parse(data.payload); } catch (e) { return; }
       // הענן מנצח רק אם הוא חדש יותר מהעותק המקומי.
       // במכשיר חדש state.updatedAt הוא 0, ולכן הנתונים מהענן תמיד נטענים.
-      if (!remote.updatedAt || remote.updatedAt <= state.updatedAt) return;
+      if (!remote.updatedAt || remote.updatedAt <= state.updatedAt) { applyPresets(); return; }
       state = remote;
       safeLS.set(LS_DATA, JSON.stringify(state));
       render();
       toast('עודכן ממכשיר אחר');
+      applyPresets();
     }, function (err) {
       console.error(err);
       setSyncBadge('שגיאת סנכרון', 'err');

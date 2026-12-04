@@ -186,6 +186,23 @@ var SEED_BUDGET = [
   ['recurring','ביטוח תכולה']
 ];
 
+/* ---------- פריטים שנוספו מבחוץ (למשל ע"י Claude) ----------
+   נכנסים לרשימת הקניות פעם אחת לפי id; פריט שנמחק לא חוזר (presetsAdded). */
+var PRESET_SHOP = [
+  { id:'pl-suitcase', area:'נסיעה לפולין', prio:'soon', est:229.9,
+    name:'מזוודה GIPRO Miami 24" כחולה',
+    store:'הום סנטר עפולה, קהילת ציון 19',
+    link:'https://www.homecenter.co.il/products/1745326007900' },
+  { id:'pl-leggings', area:'נסיעה לפולין', prio:'soon', est:224,
+    name:'טייץ תרמי Columbia Midweight Stretch Baselayer, מידה S',
+    store:'OUTSIDERS עופר סנטר נוף הגליל',
+    link:'https://columbia.co.il/products/midweight-stretch-baselayer-1' },
+  { id:'pl-crew', area:'נסיעה לפולין', prio:'soon', est:304,
+    name:'חולצה תרמית Columbia Omni-Heat Infinity Knit Crew, מידה S',
+    store:'OUTSIDERS עופר סנטר נוף הגליל',
+    link:'https://columbia.co.il/products/m-omni-heat-infinity-knit-l-s-crew' }
+];
+
 /* ---------- קניות לדירה (בית ראשון – מתחילים כמעט מאפס) ---------- */
 var SEED_SHOPPING = [
   // חדר שינה

@@ -165,6 +165,25 @@
     } catch (e) { return defaultState(); }
   }
 
+  // מוסיף את פריטי PRESET_SHOP שעוד לא נוספו. רץ רק על עותק "אמיתי"
+  // (אחרי שהוכרע מול הענן או כשאין ענן), כדי שעותק ריק לא ידרוס את הענן.
+  function applyPresets() {
+    if (typeof PRESET_SHOP === 'undefined' || !state.updatedAt) return 0;
+    if (!Array.isArray(state.presetsAdded)) state.presetsAdded = [];
+    var added = 0;
+    PRESET_SHOP.forEach(function (p) {
+      if (state.presetsAdded.indexOf(p.id) !== -1) return;
+      if (!Array.isArray(state.shopAreas)) state.shopAreas = SHOP_AREAS.slice();
+      if (state.shopAreas.indexOf(p.area) < 0) state.shopAreas.unshift(p.area);
+      state.shopping.push({ id: p.id, area: p.area, name: p.name, prio: p.prio, est: p.est,
+        cost: 0, store: p.store, link: p.link, bought: false, gift: false });
+      state.presetsAdded.push(p.id);
+      added++;
+    });
+    if (added) { save(); render(); toast('{0} פריטים חדשים נוספו לקניות'.replace('{0}', added)); }
+    return added;
+  }
+
   var saveTimer = null;
   function save(push) {
     state.updatedAt = Date.now();
@@ -241,6 +260,7 @@
         if (!user) {
           detachDoc();
           setSyncBadge('לא מחובר');
+          applyPresets();
           return;
         }
         // כל חשבון Google מקבל מסמך משלו, לפי המזהה הייחודי שלו
@@ -303,11 +323,12 @@
       try { remote = JSON.parse(data.payload); } catch (e) { return; }
       // הענן מנצח רק אם הוא חדש יותר מהעותק המקומי.
       // במכשיר חדש state.updatedAt הוא 0, ולכן הנתונים מהענן תמיד נטענים.
-      if (!remote.updatedAt || remote.updatedAt <= state.updatedAt) return;
+      if (!remote.updatedAt || remote.updatedAt <= state.updatedAt) { applyPresets(); return; }
       state = remote;
       safeLS.set(LS_DATA, JSON.stringify(state));
       render();
       toast('עודכן ממכשיר אחר');
+      applyPresets();
     }, function (err) {
       console.error(err);
       setSyncBadge('שגיאת סנכרון', 'err');
